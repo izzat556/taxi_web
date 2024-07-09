@@ -30,6 +30,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
           await authservice.signUPWithEmailAndPassword(
             event.email,
             event.password,
+            event.phone_number,
+            event.name,
+            event.card_number,
+            event.car_model,
+            event.car_number,
+            event.car_class
+
           );
         } catch (e) {
           emit(ErrorState(errorMessage: e.toString()));

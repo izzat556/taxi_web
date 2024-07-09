@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:untitled4/pages/HomePage.dart';
 import 'package:untitled4/pages/auth_gate.dart';
 
 import 'auth_bloc/auth_bloc.dart';
@@ -40,22 +41,10 @@ class MyApp extends StatelessWidget {
         title: 'Flutter Demo',
         theme: ThemeData(
         ),
-        home:  AuthGate(),
+        home:  HomePage(),
       ),
     );
   }
 }
 
 
-class App extends StatelessWidget {
-  const App({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text("fdfef"),
-      ),
-    );
-  }
-}

@@ -8,7 +8,20 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Text("home"),
+        child: Column(
+          children: [
+            Text("home"),
+            ElevatedButton(onPressed: (){
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => HomePage()),
+              );
+            }, child: Text(
+              "register new driver"
+            )
+            )
+          ]
+        ),
       ),
     );
   }

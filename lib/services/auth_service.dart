@@ -19,7 +19,7 @@ class AuthService{
         password: password,
       );
       ///method to save user data into "Users" collection in database
-      firestore.collection("Users").doc(email).set(
+      firestore.collection("Drivers").doc(email).set(
           {
             "uid":userCredential.user!.uid,
             "email":email,
@@ -31,7 +31,8 @@ class AuthService{
       throw Exception(e);
     }
   }
-  Future<UserCredential>signUPWithEmailAndPassword(String email,String password)async{
+  Future<UserCredential>signUPWithEmailAndPassword(String email,String password, String phone_number,
+      String name, String car_number, String car_model, String car_class, String card_number)async{
     try{
       UserCredential userCredential =
       await auth.createUserWithEmailAndPassword(
@@ -40,10 +41,16 @@ class AuthService{
 
       );
       //user info
-      firestore.collection("Users").doc(email).set(
+      firestore.collection("Drivers").doc(email).set(
           {
             "uid":userCredential.user!.uid,
             "email":email,
+            "phone_number":phone_number,
+            "name": name,
+            "car_number": car_number,
+            "car_model": car_model,
+            "car_class": car_class,
+            "card_number": card_number
           }
       );
 

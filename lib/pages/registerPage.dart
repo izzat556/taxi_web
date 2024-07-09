@@ -18,6 +18,12 @@ class RegisterPage extends StatefulWidget {
 final confirmPasswordController = TextEditingController();
 final emailController = TextEditingController();
 final passwordController = TextEditingController();
+final phone_number = TextEditingController();
+final name = TextEditingController();
+final card_number = TextEditingController();
+final car_model = TextEditingController();
+final car_number = TextEditingController();
+final car_class = TextEditingController();
 
 class _RegisterPageState extends State<RegisterPage> {
   @override
@@ -79,6 +85,54 @@ class _RegisterPageState extends State<RegisterPage> {
                         obscureText: true,
                         controller: confirmPasswordController,
                       ),
+                      MyTextField(
+                        hintText: "Phone number",
+                        obscureText: true,
+                        controller: phone_number,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      MyTextField(
+                        hintText: "Name",
+                        obscureText: true,
+                        controller: name,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      MyTextField(
+                        hintText: "Car number",
+                        obscureText: true,
+                        controller: car_number,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      MyTextField(
+                        hintText: "Car model",
+                        obscureText: true,
+                        controller: car_model,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      MyTextField(
+                        hintText: "Car class",
+                        obscureText: true,
+                        controller: car_class,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      MyTextField(
+                        hintText: "Card number",
+                        obscureText: true,
+                        controller: passwordController,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
                       const SizedBox(
                         height: 25,
                       ),
@@ -87,7 +141,16 @@ class _RegisterPageState extends State<RegisterPage> {
                         onTap: (){
                           setState(() {///emitting SignUpEvent
                             BlocProvider.of<AuthBloc>(context).add(SignUpEvent(
-                                email: emailController.text, password: passwordController.text, confrimPassword: confirmPasswordController.text));
+                                email: emailController.text, password: passwordController.text,
+                                confrimPassword: confirmPasswordController.text,
+                              phone_number: phone_number.text,
+                              name: name.text,
+                              car_number: car_number.text,
+                              car_model: car_model.text,
+                              car_class: car_class.text,
+                              card_number: card_number.text
+
+                            ));
                           });
                         },
                       ),
