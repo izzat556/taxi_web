@@ -32,12 +32,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState>{
             event.password,
             event.phone_number,
             event.name,
-            event.card_number,
-            event.car_model,
             event.car_number,
-            event.car_class
-
+            event.car_model,
+            event.car_class,
+            event.card_number,
           );
+          emit(AccountCreatedState(success_message: 'new driver registered successfully'));
         } catch (e) {
           emit(ErrorState(errorMessage: e.toString()));
 

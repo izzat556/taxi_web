@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:untitled4/pages/registerPage.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -10,11 +11,11 @@ class HomePage extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-            Text("home"),
+            Text("homeeeeeeeeeeeeeee"),
             ElevatedButton(onPressed: (){
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => HomePage()),
+                MaterialPageRoute(builder: (context) => RegisterPage(onTap: (){})),
               );
             }, child: Text(
               "register new driver"

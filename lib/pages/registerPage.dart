@@ -48,10 +48,27 @@ class _RegisterPageState extends State<RegisterPage> {
                     showDialog(
                       context: context,
                       builder: (context) => const AlertDialog(
-                        title: Text("account not created"),
+                        title: Text("account not created there is error or account has already been registered"),
                       ),
                     );
                   }
+                  else if( state is AccountCreatedState){
+                    confirmPasswordController.clear();
+                    emailController.clear();
+                    passwordController.clear();
+                    phone_number.clear();
+                    name.clear();
+                    card_number.clear();
+                    car_model.clear();
+                    car_number.clear();
+                    car_class.clear();
+                    showDialog(context: context, builder: (context)=>
+                        AlertDialog(
+                          title: Text(
+                          state.success_message
+                          )
+                          )
+                    );}
                 },
               ),
             ),
@@ -87,7 +104,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       MyTextField(
                         hintText: "Phone number",
-                        obscureText: true,
+                        obscureText: false,
                         controller: phone_number,
                       ),
                       const SizedBox(
@@ -95,7 +112,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       MyTextField(
                         hintText: "Name",
-                        obscureText: true,
+                        obscureText: false,
                         controller: name,
                       ),
                       const SizedBox(
@@ -103,7 +120,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       MyTextField(
                         hintText: "Car number",
-                        obscureText: true,
+                        obscureText: false,
                         controller: car_number,
                       ),
                       const SizedBox(
@@ -111,7 +128,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       MyTextField(
                         hintText: "Car model",
-                        obscureText: true,
+                        obscureText: false,
                         controller: car_model,
                       ),
                       const SizedBox(
@@ -119,7 +136,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       MyTextField(
                         hintText: "Car class",
-                        obscureText: true,
+                        obscureText: false,
                         controller: car_class,
                       ),
                       const SizedBox(
@@ -127,8 +144,8 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       MyTextField(
                         hintText: "Card number",
-                        obscureText: true,
-                        controller: passwordController,
+                        obscureText: false,
+                        controller: card_number,
                       ),
                       const SizedBox(
                         height: 10,
@@ -154,24 +171,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           });
                         },
                       ),
-                      const SizedBox(
-                        height: 50,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          GestureDetector(
-                            onTap: widget.onTap,///user will be redirected to HomePage
-                            child: const Text(
-                              "Login here!",
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.bold
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+
                     ],
                   ),
                 ),

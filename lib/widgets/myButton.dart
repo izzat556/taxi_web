@@ -13,7 +13,7 @@ class MyButton extends StatelessWidget {
         padding: const EdgeInsets.all(25),
         decoration:  BoxDecoration(
             borderRadius: BorderRadius.circular(9),
-            color: Colors.black
+            color: Colors.blue
         ),
         child: Center(
             child: Text(
