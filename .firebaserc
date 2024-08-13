@@ -1,5 +1,9 @@
 {
   "projects": {
-    "default": "flutterweb-3bd6e"
-  }
+    "default": "driver-taxi-8a399",
+    "staging": "driver-taxi-8a399"
+  },
+  "targets": {},
+  "etags": {},
+  "dataconnectEmulatorConfig": {}
 }

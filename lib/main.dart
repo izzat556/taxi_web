@@ -7,44 +7,36 @@ import 'auth_bloc/auth_bloc.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(options: FirebaseOptions(
-        apiKey: "AIzaSyDhDxEbWzI4xeZf9qgJNSAMEpDeYUPXsLM",
-        authDomain: "taxi-b190a.firebaseapp.com",
-        projectId: "taxi-b190a",
-        storageBucket: "taxi-b190a.appspot.com",
-        messagingSenderId: "231135592641",
-        appId: "1:231135592641:web:244e8f4cdf811e871f1440",
-        measurementId: "G-251797S6JB"
-
-  )
-  );
+  await Firebase.initializeApp(
+      options: const FirebaseOptions(
+  apiKey: "AIzaSyAwGzw1UTA6h6-6Bs0s1AYd1FiWRFWrsFI",
+  authDomain: "driver-taxi-8a399.firebaseapp.com",
+  databaseURL: "https://driver-taxi-8a399-default-rtdb.firebaseio.com",
+  projectId: "driver-taxi-8a399",
+  storageBucket: "driver-taxi-8a399.appspot.com",
+  messagingSenderId: "245806283194",
+  appId: "1:245806283194:web:f1d2d155b8f88f506fc583"));
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-
   const MyApp({super.key});
 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(providers:
-    [
-
-      BlocProvider<AuthBloc>(
-        create: (BuildContext context) => AuthBloc(),
-      ),
-
-    ],
-      child:MaterialApp(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthBloc>(
+          create: (BuildContext context) => AuthBloc(),
+        ),
+      ],
+      child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Flutter Demo',
-        theme: ThemeData(
-        ),
-        home:  HomePage(),
+        theme: ThemeData(),
+        home: const HomePage(),
       ),
     );
   }
 }
-
-
