@@ -25,7 +25,7 @@ class _LoginOrRegisterState extends State<LoginOrRegister> {
       return  LoginPage(onTap:toggleScreen);///it will direct to LoginPage and passes a function toggleScreen
     }
     else {
-      return  RegisterPage(onTap:toggleScreen);
+      return  RegisterPage();
     }
   }
 }

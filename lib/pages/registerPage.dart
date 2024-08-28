@@ -1,187 +1,201 @@
-// ignore: file_names
-// ignore_for_file: avoid_unnecessary_containers
-
+import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../auth_bloc/auth_bloc.dart';
-import '../auth_bloc/auth_event.dart';
-import '../auth_bloc/auth_state.dart';
-import '../widgets/myButton.dart';
-import '../widgets/mytextField.dart';
+import 'package:http/http.dart' as http;
+
+
 
 class RegisterPage extends StatefulWidget {
-  final void Function()? onTap;
-  const RegisterPage({super.key,required this.onTap});
+  const RegisterPage({super.key});
 
   @override
-  State<RegisterPage> createState() => _RegisterPageState();
+  _RegisterPageState createState() => _RegisterPageState();
 }
-final confirmPasswordController = TextEditingController();
-final emailController = TextEditingController();
-final passwordController = TextEditingController();
-final phone_number = TextEditingController();
-final name = TextEditingController();
-final card_number = TextEditingController();
-final car_model = TextEditingController();
-final car_number = TextEditingController();
-final car_class = TextEditingController();
 
 class _RegisterPageState extends State<RegisterPage> {
-  @override
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _cardNumberController = TextEditingController();
+  final TextEditingController _carNumberController = TextEditingController();
+  final TextEditingController _carModelController = TextEditingController();
+  final TextEditingController _carColorController = TextEditingController();
+
+  Future<void> _sendDriverData() async {
+    final String phoneNumber = _phoneController.text;
+    final String name = _nameController.text;
+    final String cardNumber = _cardNumberController.text;
+    final String carNumber = _carNumberController.text;
+    final String carModel = _carModelController.text;
+    final String carColor = _carColorController.text;
+   /* 
+   
+    */
+    // Отправляем данные на сервер
+    final url = Uri.parse('http://94.158.50.248:1723/auth'); // Замените на URL вашего сервера
+    final Map<String, dynamic> data = {
+      'name': name,
+      'phone_number': phoneNumber,
+      'card_number': cardNumber,
+      'car_number': carNumber,
+      'car_model': carModel,
+      'car_color': carColor,
+    };
+
+    try {
+      final response = await http.post(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode(data),
+      );
+
+      if (response.statusCode == 200) {
+        print('Data sent successfully: ${response.body}');
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Данные успешно отправлены')),
+        );
+
+        // Отправляем SMS
+        await _sendSMS(phoneNumber: phoneNumber, name: name);
+      } else {
+        print('Failed to send data: ${response.statusCode}');
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Ошибка отправки данных')),
+        );
+      }
+    } catch (e) {
+      print('Error sending data: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Ошибка: $e')),
+      );
+    }
+  }
+
+  Future<void> _sendSMS({required String phoneNumber, required String name}) async {
+    final url = Uri.parse('https://send.smsxabar.uz/broker-api/send'); // URL API для отправки SMS
+
+    // Логин и пароль для базовой аутентификации
+    const String username = '1osontaksi'; // Замените на ваш логин
+    const String password = 'y0s]c*P4c\$}V'; // Замените на ваш пароль
+
+    final String basicAuth = 'Basic ' + base64Encode(utf8.encode('$username:$password'));
+
+    final headers = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Authorization': basicAuth,
+    };
+
+    final body = jsonEncode({
+      'messages': [
+        {
+          'recipient': phoneNumber,
+          'message-id': 'sms-${DateTime.now().millisecondsSinceEpoch}', // Уникальный идентификатор сообщения
+          'sms': {
+            'originator': '3700', // Замените на желаемый отправитель
+            'ttl': '300',
+            'content': {
+              'text': 'Asssalom aleykum $name!, siz Dastyor taxi ilovasida haydovchi bo`ldingiz, tabriklaymiz '
+            }
+          }
+        }
+      ]
+    });
+
+    try {
+      final response = await http.post(url, headers: headers, body: body);
+
+      if (response.statusCode == 200) {
+        print('SMS успешно отправлено');
+      } else {
+        print('Ошибка отправки SMS: ${response.statusCode}');
+        print('Ответ сервера: ${response.body}');
+      }
+    } catch (e) {
+      print('Ошибка отправки SMS: $e');
+    }
+  }
+
+@override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Stack(
-          children: [
-            Container(
-              child:  BlocListener<AuthBloc, AuthState>(
-                child: const SizedBox.shrink(),
-                listener: (context, state) {
-                  if(state is ConfirmPasswordError){
-                    showDialog(
-                      context: context,
-                      builder: (context) => const AlertDialog(
-                        title: Text("Password don't match"),
-                      ),
-                    );
-                  }
-                  else if(state is ErrorState){
-                    showDialog(
-                      context: context,
-                      builder: (context) => const AlertDialog(
-                        title: Text("account not created there is error or account has already been registered"),
-                      ),
-                    );
-                  }
-                  else if( state is AccountCreatedState){
-                    confirmPasswordController.clear();
-                    emailController.clear();
-                    passwordController.clear();
-                    phone_number.clear();
-                    name.clear();
-                    card_number.clear();
-                    car_model.clear();
-                    car_number.clear();
-                    car_class.clear();
-                    showDialog(context: context, builder: (context)=>
-                        AlertDialog(
-                          title: Text(
-                          state.success_message
-                          )
-                          )
-                    );}
-                },
-              ),
-            ),
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 25),
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 25),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                    
-                        MyTextField(
-                          hintText: 'Email',
-                          obscureText: false,
-                          controller: emailController,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Password",
-                          obscureText: true,
-                          controller: passwordController,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Confirm Password",
-                          obscureText: true,
-                          controller: confirmPasswordController,
-                        ),
-                        MyTextField(
-                          hintText: "Phone number",
-                          obscureText: false,
-                          controller: phone_number,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Name",
-                          obscureText: false,
-                          controller: name,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Car number",
-                          obscureText: false,
-                          controller: car_number,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Car model",
-                          obscureText: false,
-                          controller: car_model,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Car class",
-                          obscureText: false,
-                          controller: car_class,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        MyTextField(
-                          hintText: "Card number",
-                          obscureText: false,
-                          controller: card_number,
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        const SizedBox(
-                          height: 25,
-                        ),
-                        MyButton(
-                          text: "Sign in",
-                          onTap: (){
-                            setState(() {///emitting SignUpEvent
-                              BlocProvider.of<AuthBloc>(context).add(SignUpEvent(
-                                  email: emailController.text, password: passwordController.text,
-                                  confrimPassword: confirmPasswordController.text,
-                                phone_number: phone_number.text,
-                                name: name.text,
-                                car_number: car_number.text,
-                                car_model: car_model.text,
-                                car_class: car_class.text,
-                                card_number: card_number.text
-                    
-                              ));
-                            });
-                          },
-                        ),
-                    
-                      ],
-                    ),
-                  ),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Введите данные'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 25),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextField(
+                controller: _nameController,
+                decoration: const InputDecoration(
+                  labelText: 'Имя',
+                  border: OutlineInputBorder(),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(
+                height: 10,
+              ),
+              TextField(
+                controller: _phoneController,
+                decoration: const InputDecoration(
+                  labelText: 'Номер телефона',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.phone,
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              TextField(
+                controller: _cardNumberController,
+                decoration: const InputDecoration(
+                  labelText: 'Номер карты',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              TextField(
+                controller: _carNumberController,
+                decoration: const InputDecoration(
+                  labelText: 'Номер автомобиля',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              TextField(
+                controller: _carModelController,
+                decoration: const InputDecoration(
+                  labelText: 'Модель автомобиля',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              TextField(
+                controller: _carColorController,
+                decoration: const InputDecoration(
+                  labelText: 'Цвет автомобиля',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: _sendDriverData,
+                child: const Text('Отправить'),
+              ),
+            ],
+          ),
         ),
       ),
     );

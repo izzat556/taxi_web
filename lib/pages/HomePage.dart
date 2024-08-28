@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:untitled4/pages/registerPage.dart';
+import 'package:untitled4/responsive.dart';
 import 'package:untitled4/widgets/left_side_cont.dart';
 import 'package:untitled4/widgets/navbar.dart';
 
@@ -43,110 +44,31 @@ class _HomePageState extends State<HomePage> {
           FlutterMap(
             mapController: _mapController,
             options: MapOptions(
-              center: LatLng(
-                  41.2995, 69.2401), // Coordinates of Tashkent, Uzbekistan
+              center: LatLng(41.2995, 69.2401), // Coordinates of Tashkent, Uzbekistan
               zoom: currentZoom,
               maxZoom: 18.0,
               minZoom: 10.0,
             ),
             children: [
               TileLayer(
-                urlTemplate:
-                    "https://tile2.maps.2gis.com/tiles?x={x}&y={y}&z={z}&key=20b00dfd-8c84-4e44-a87c-002c81077c4e",
+                urlTemplate: "https://tile2.maps.2gis.com/tiles?x={x}&y={y}&z={z}&key=20b00dfd-8c84-4e44-a87c-002c81077c4e",
                 userAgentPackageName: 'com.example.app',
               ),
-              const MarkerLayer(
-                  //markers: _markers,
-                  ),
-              const PolylineLayer(
-                  //polylines: _polylines,
-                  ),
+              const MarkerLayer(), // Uncomment and use if markers are available
+              const PolylineLayer(), // Uncomment and use if polylines are available
             ],
           ),
-          Positioned(
-            top: 25,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: MediaQuery.of(context).size.height / 14,
-              margin: const EdgeInsets.symmetric(horizontal: 30),
-              decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(20)),
-              child: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text("Dasyor Taxi",
-                        style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 30,
-                            fontWeight: FontWeight.bold)),
-                    const Navbar(),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => RegisterPage(onTap: () {}),
-                          ),
-                        );
-                      },
-                      child: MouseRegion(
-                        onEnter: (_) {
-                          setState(() {
-                            _isHovering = true;
-                          });
-                        },
-                        onExit: (_) {
-                          setState(() {
-                            _isHovering = false;
-                          });
-                        },
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.login,
-                              color: _isHovering ? Colors.red : Colors.black,
-                            ),
-                            const SizedBox(width: 10),
-                            Text(
-                              "Kirish",
-                              style: TextStyle(
-                                color: _isHovering ? Colors.red : Colors.black,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          ResponsiveLayout(
+            mobileScreen: _buildMobileScreen(),
+            tabletScreen: _buildTabletScreen(),
+            desktopScreen: _buildDesktopScreen(),
           ),
           Positioned(
-            top: MediaQuery.of(context).size.height / 14 + 40, // Position the big container just below the "Dasyor Taxi" container
-            left: 30, // Adjust left position as needed
-            right: null, // Remove right property to avoid stretching to the right side
+            top: MediaQuery.of(context).size.height / 14 + 40,
+            left: 30,
+            right: null,
             bottom: 30,
-            child: Container(
-              width: MediaQuery.of(context).size.width *0.2, // Adjust width as needed (e.g., 20% of screen width)
-              height: MediaQuery.of(context).size.height *0.6, // Adjust height as needed (e.g., 60% of screen height)
-              decoration: BoxDecoration(
-                color: Colors.grey,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 8,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: const ContainerLeft(),
-            ),
+            child: _buildResponsiveContainer(),
           ),
           Positioned(
             top: 250,
@@ -177,6 +99,278 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ],
+      ),
+      drawer: ResponsiveLayout.isMobileScreen(context)
+          ? Drawer(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: <Widget>[
+                  const DrawerHeader(
+                    decoration: BoxDecoration(
+                      color: Colors.blue,
+                    ),
+                    child: Text(
+                      'Menu',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                      ),
+                    ),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.person),
+                    title: const Text('Foydalanuvchilar'),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.car_rental),
+                    title: const Text('Haydovchilar'),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.local_taxi),
+                    title: const Text('Taksopark ulash'),
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ],
+              ),
+            )
+          : null,
+    );
+  }
+
+  Widget _buildMobileScreen() {
+    return Positioned(
+      top: 25,
+      left: 0,
+      right: 0,
+      child: Container(
+        height: MediaQuery.of(context).size.height / 14,
+        margin: const EdgeInsets.symmetric(horizontal: 15),
+        decoration: BoxDecoration(
+            color: Colors.white, borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Builder(
+                builder: (context) => IconButton(
+                  icon: const Icon(Icons.menu),
+                  onPressed: () {
+                    Scaffold.of(context).openDrawer();
+                  },
+                ),
+              ),
+              const Expanded(
+                child: Center(
+                  child: Text(
+                    "Dasyor Taxi",
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const RegisterPage(),
+                    ),
+                  );
+                },
+                child: MouseRegion(
+                  onEnter: (_) {
+                    setState(() {
+                      _isHovering = true;
+                    });
+                  },
+                  onExit: (_) {
+                    setState(() {
+                      _isHovering = false;
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.login,
+                        color: _isHovering ? Colors.red : Colors.black,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        "Kirish",
+                        style: TextStyle(
+                          color: _isHovering ? Colors.red : Colors.black,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTabletScreen() {
+    return Positioned(
+      top: 25,
+      left: 0,
+      right: 0,
+      child: Container(
+        height: MediaQuery.of(context).size.height / 14,
+        margin: const EdgeInsets.symmetric(horizontal: 30),
+        decoration: BoxDecoration(
+            color: Colors.white, borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Dasyor Taxi",
+                style: TextStyle(
+                    color: Colors.black, fontSize: 30, fontWeight: FontWeight.bold),
+              ),
+              const Expanded(child: Center(child: Navbar())),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const RegisterPage(),
+                    ),
+                  );
+                },
+                child: MouseRegion(
+                  onEnter: (_) {
+                    setState(() {
+                      _isHovering = true;
+                    });
+                  },
+                  onExit: (_) {
+                    setState(() {
+                      _isHovering = false;
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.login,
+                        color: _isHovering ? Colors.red : Colors.black,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        "Kirish",
+                        style: TextStyle(
+                          color: _isHovering ? Colors.red : Colors.black,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDesktopScreen() {
+    return Positioned(
+      top: 25,
+      left: 0,
+      right: 0,
+      child: Container(
+        height: MediaQuery.of(context).size.height / 14,
+        margin: const EdgeInsets.symmetric(horizontal: 30),
+        decoration: BoxDecoration(
+            color: Colors.white, borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Dasyor Taxi",
+                style: TextStyle(
+                    color: Colors.black, fontSize: 30, fontWeight: FontWeight.bold),
+              ),
+              const Expanded(child: Center(child: Navbar())),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const RegisterPage(),
+                    ),
+                  );
+                },
+                child: MouseRegion(
+                  onEnter: (_) {
+                    setState(() {
+                      _isHovering = true;
+                    });
+                  },
+                  onExit: (_) {
+                    setState(() {
+                      _isHovering = false;
+                    });
+                  },
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.login,
+                        color: _isHovering ? Colors.red : Colors.black,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        "Kirish",
+                        style: TextStyle(
+                          color: _isHovering ? Colors.red : Colors.black,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildResponsiveContainer() {
+    return Container(
+      width: ResponsiveLayout.isMobileScreen(context)
+          ? MediaQuery.of(context).size.width
+          : 400,
+      margin: const EdgeInsets.symmetric(horizontal: 15),
+      decoration: BoxDecoration(
+          color: Colors.white, borderRadius: BorderRadius.circular(20)),
+      child: const Padding(
+        padding: EdgeInsets.all(15.0),
+        child: Row(
+          children: [
+            Expanded(child: ContainerLeft()),
+          ],
+        ),
       ),
     );
   }

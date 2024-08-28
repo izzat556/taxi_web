@@ -24,34 +24,60 @@ class _NavbarState extends State<Navbar> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: _hoverStates.keys.map((title) {
-        return GestureDetector(
-          onTap: () => _onTap(title),
-          child: MouseRegion(
-            onEnter: (_) {
-              setState(() {
-                _hoverStates[title] = true;
-              });
-            },
-            onExit: (_) {
-              setState(() {
-                _hoverStates[title] = false;
-              });
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0), // Adjust horizontal padding for spacing
-              child: Text(
-                title,
-                style: TextStyle(
-                  color: _hoverStates[title]! ? Colors.red : Colors.black,
-                  fontSize: 18,
-                ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Determine the layout based on screen width
+        if (constraints.maxWidth >= 1200) {
+          // Desktop layout
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: _buildNavbarItems(),
+          );
+        } else if (constraints.maxWidth >= 800) {
+          // Tablet layout
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: _buildNavbarItems(fontSize: 16, spacing: 8),
+          );
+        } else {
+          // Mobile layout
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: _buildNavbarItems(fontSize: 14, spacing: 4),
+          );
+        }
+      },
+    );
+  }
+
+  // Build the navbar items with optional parameters for font size and spacing
+  List<Widget> _buildNavbarItems({double fontSize = 18, double spacing = 12}) {
+    return _hoverStates.keys.map((title) {
+      return GestureDetector(
+        onTap: () => _onTap(title),
+        child: MouseRegion(
+          onEnter: (_) {
+            setState(() {
+              _hoverStates[title] = true;
+            });
+          },
+          onExit: (_) {
+            setState(() {
+              _hoverStates[title] = false;
+            });
+          },
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: spacing),
+            child: Text(
+              title,
+              style: TextStyle(
+                color: _hoverStates[title]! ? Colors.red : Colors.black,
+                fontSize: fontSize,
               ),
             ),
           ),
-        );
-      }).toList(),
-    );
+        ),
+      );
+    }).toList();
   }
 }
