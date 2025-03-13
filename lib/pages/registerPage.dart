@@ -30,7 +30,7 @@ class _RegisterPageState extends State<RegisterPage> {
    
     */
     // Отправляем данные на сервер
-    final url = Uri.parse('http://94.158.50.248:1723/auth'); // Замените на URL вашего сервера
+    final url = Uri.parse('http://213.230.67.113:149/auth'); // Замените на URL вашего сервера
     final Map<String, dynamic> data = {
       'name': name,
       'phone_number': phoneNumber,
